@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lampung - Menelusuri Sejarah, Tradisi, dan Warisan Budaya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Lora', Georgia, serif;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           SPLASH SCREEN GAJAH & "TABIK PUN"
+           ========================================= */
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            background-color: #ffffff;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+        }
+
+        #splash-screen.hilang {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .gajah-img {
+            width: 240px;
+            max-width: 65vw;
+            height: auto;
+            margin-bottom: 18px;
+            mix-blend-mode: multiply;
+            animation: gajahMasuk 1.2s ease-out forwards, gajahMengayun 2.5s ease-in-out infinite;
+        }
+
+        .sapaan-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 2.8rem;
+            color: #b8860b;
+            letter-spacing: 3px;
+            margin-bottom: 6px;
+            opacity: 0;
+            animation: teksMuncul 1s ease-out 0.4s forwards;
+        }
+
+        .sapaan-sub {
+            font-size: 1rem;
+            color: #555555;
+            font-style: italic;
+            opacity: 0;
+            animation: teksMuncul 1s ease-out 0.7s forwards;
+        }
+
+        @keyframes gajahMasuk {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes gajahMengayun {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-7px);
+            }
+        }
+
+        @keyframes teksMuncul {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================
+           PANEL AUDIO MELAYANG (POJOK KANAN BAWAH)
+           ========================================= */
+        .audio-widget {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 999;
+            background-color: rgba(25, 25, 25, 0.92);
+            color: #ffffff;
+            padding: 10px 16px;
+            border-radius: 50px;
+            border: 1.5px solid #e6b800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(4px);
+        }
+
+        .audio-label {
+            font-size: 0.8rem;
+            color: #f3d250;
+            font-weight: 600;
+            margin-right: 4px;
+            user-select: none;
+        }
+
+        .audio-btn {
+            background-color: #e6b800;
+            color: #111111;
+            border: none;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .audio-btn:hover {
+            background-color: #ffd11a;
+        }
+
+        .audio-btn:active {
+            transform: scale(0.96);
+        }
+
+        .audio-btn.secondary {
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid #888888;
+        }
+
+        .audio-btn.secondary:hover {
+            border-color: #e6b800;
+            color: #e6b800;
+        }
+
+        /* =========================================
+           BAGIAN BANNER ATAS (HERO)
+           ========================================= */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('images/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            text-align: center;
+            padding: 90px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .hero-line {
+            width: 60%;
+            max-width: 650px;
+            height: 4px;
+            background-color: #e6b800;
+            margin: 0 auto 16px auto;
+            border: none;
+        }
+
+        .hero p {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            color: #f0f0f0;
+        }
+
+        .hero .kelas {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Container Utama */
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* Garis Pemisah Kuning */
+        .divider {
+            border: none;
+            height: 2px;
+            background-color: #e6b800;
+            margin: 45px 0;
+        }
+
+        /* Bagian Mengenal Lampung */
+        .intro-section {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .intro-image {
+            flex: 1;
+            max-width: 380px;
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid #ddd;
+        }
+
+        .intro-text {
+            flex: 1.5;
+        }
+
+        .intro-text h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #111;
+            letter-spacing: 1px;
+        }
+
+        .intro-text p {
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* Judul Section Umum */
+        .section-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+            color: #111;
+            text-transform: uppercase;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+            color: #444;
+        }
+
+        /* Grid 3 Kolom */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Grid 2 Kolom */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        /* Kartu Budaya */
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            margin-bottom: 18px;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.35rem;
+            text-align: center;
+            margin-bottom: 18px;
+            color: #111;
+            text-transform: uppercase;
+        }
+
+        .card h4 {
+            font-style: italic;
+            font-weight: 600;
+            color: #b8860b;
+            font-size: 0.95rem;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .card p, .card ul {
+            font-size: 0.88rem;
+            color: #333;
+            line-height: 1.65;
+        }
+
+        .card ul {
+            padding-left: 18px;
+        }
+
+        .card ul li {
+            margin-bottom: 5px;
+        }
+
+        /* Bagian Melestarikan Budaya */
+        .closing-section p {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        .quote {
+            font-style: italic;
+            font-weight: 600;
+            color: #222;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px 80px 20px;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        /* Tampilan Responsif untuk HP */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .sapaan-title {
+                font-size: 2.1rem;
+            }
+            .intro-section {
+                flex-direction: column;
+            }
+            .intro-image {
+                max-width: 100%;
+            }
+            .grid-3, .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            .audio-widget {
+                bottom: 14px;
+                right: 14px;
+                padding: 8px 12px;
+            }
+            .audio-label {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LAYAR PEMBUKA (SPLASH SCREEN GAJAH) -->
+    <div id="splash-screen">
+        <img src="images/gajah.jpg" alt="Ilustrasi Gajah Lampung" class="gajah-img">
+        <h2 class="sapaan-title">TABIK PUN</h2>
+        <p class="sapaan-sub">Selamat Datang di Jelajah Budaya Lampung</p>
+    </div>
+
+    <!-- PEMUTAR AUDIO LATAR (MULAI SETELAH SPLASH SCREEN SELESAI) -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="audio/musik-lampung.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung pemutar audio.
+    </audio>
+
+    <div class="audio-widget" aria-label="Kontrol Musik Latar">
+        <span class="audio-label">Musik Lampung</span>
+        <button id="btn-play-pause" class="audio-btn" type="button">Play</button>
+        <button id="btn-mute" class="audio-btn secondary" type="button">Mute</button>
+    </div>
+
+    <!-- HEADER / BANNER -->
+    <header class="hero">
+        <h1>LAMPUNG</h1>
+        <hr class="hero-line">
+        <p>Menelusuri Sejarah, Tradisi, dan Warisan Budaya</p>
+        <p class="kelas">XII REGULER 7</p>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="container">
+
+        <!-- MENGENAL LAMPUNG -->
+        <section class="intro-section">
+            <div class="intro-image">
+                <img src="images/peta-siger.jpg" alt="Menara Siger Bandar Lampung">
+            </div>
+            <div class="intro-text">
+                <h2>MENGENAL LAMPUNG</h2>
+                <p>Lampung merupakan salah satu provinsi yang terletak di ujung selatan Pulau Sumatra, Indonesia. Provinsi ini dikenal memiliki kekayaan alam, sejarah, serta kebudayaan yang diwariskan secara turun-temurun.</p>
+                <p>Masyarakat adat Lampung secara umum terbagi menjadi dua kelompok adat, yaitu Saibatin dan Pepadun. Keduanya memiliki tradisi, aturan adat, serta ciri kebudayaan yang menjadi identitas masyarakat Lampung.</p>
+                <p>Berbagai warisan budaya seperti kain Tapis, Siger, Sekura, alat musik Bende, dan rumah adat Nuwo Sesat menjadi bukti kekayaan budaya Lampung yang perlu dikenal dan dilestarikan oleh generasi muda.</p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- WARISAN BUDAYA LAMPUNG -->
+        <section>
+            <h2 class="section-title">WARISAN BUDAYA LAMPUNG</h2>
+            <p class="section-subtitle">Setiap kebudayaan Lampung memiliki sejarah, ciri khas, dan makna yang diwariskan secara turun-temurun. Berikut lima warisan budaya Lampung yang menarik untuk kita kenali.</p>
+
+            <!-- Baris 1: 3 Kolom -->
+            <div class="grid-3">
+                <!-- 1. Kain Tapis -->
+                <article class="card">
+                    <img src="images/kain-tapis.jpg" alt="Kain Tapis Lampung">
+                    <h3>KAIN TAPIS</h3>
+
+                    <h4>Sejarah</h4>
+                    <p>Kain Tapis merupakan kain tenun tradisional khas Lampung yang telah dikenal sejak zaman dahulu. Perkembangannya dipengaruhi oleh berbagai kebudayaan yang datang melalui hubungan perdagangan dan interaksi antarmasyarakat. Tapis menjadi salah satu warisan budaya yang terus dipertahankan hingga sekarang.</p>
+
+                    <h4>Ciri Khas</h4>
+                    <ul>
+                        <li>Berbentuk kain sarung dengan motif khas Lampung.</li>
+                        <li>Menggunakan benang emas atau perak sebagai hiasan.</li>
+                        <li>Memiliki motif flora, fauna, geometris, dan bentuk manusia.</li>
+                    </ul>
+
+                    <h4>Fungsi dan Makna</h4>
+                    <p>Kain Tapis biasanya dikenakan oleh perempuan dalam upacara adat dan pernikahan. Kain ini melambangkan kehormatan, identitas, serta nilai kehidupan masyarakat Lampung.</p>
+                </article>
+
+                <!-- 2. Siger -->
+                <article class="card">
+                    <img src="images/siger.jpg" alt="Mahkota Siger Lampung">
+                    <h3>SIGER</h3>
+
+                    <h4>Sejarah</h4>
+                    <p>Siger merupakan mahkota tradisional perempuan Lampung yang telah menjadi bagian penting dalam kehidupan adat masyarakat Saibatin dan Pepadun. Seiring perkembangan zaman, Siger tidak hanya digunakan dalam upacara adat, tetapi juga menjadi simbol identitas Provinsi Lampung.</p>
+
+                    <h4>Ciri Khas</h4>
+                    <ul>
+                        <li>Berwarna kuning keemasan.</li>
+                        <li>Memiliki bentuk menyerupai mahkota dengan lekukan runcing.</li>
+                        <li>Siger Pepadun umumnya memiliki sembilan lekukan, sedangkan Saibatin memiliki tujuh lekukan.</li>
+                    </ul>
+
+                    <h4>Fungsi dan Makna</h4>
+                    <p>Siger digunakan sebagai mahkota pengantin perempuan dalam pernikahan adat. Siger melambangkan keagungan, kehormatan, dan kebesaran adat Lampung.</p>
+                </article>
+
+                <!-- 3. Sekura -->
+                <article class="card">
+                    <img src="images/sekura.jpg" alt="Tradisi Topeng Sekura">
+                    <h3>SEKURA</h3>
+
+                    <h4>Sejarah</h4>
+                    <p>Sekura merupakan tradisi topeng yang berasal dari masyarakat Lampung Barat dan Pesisir Barat. Tradisi ini telah berlangsung sejak ratusan tahun lalu dan berkaitan dengan kehidupan masyarakat adat. Sekura kemudian berkembang menjadi bagian dari perayaan masyarakat, khususnya setelah Hari Raya Idulfitri.</p>
+
+                    <h4>Ciri Khas</h4>
+                    <ul>
+                        <li>Menggunakan topeng dengan berbagai bentuk dan karakter.</li>
+                        <li>Memakai pakaian serta aksesori yang unik.</li>
+                        <li>Memiliki dua karakter utama, yaitu Sekura Kamak dan Sekura Betik.</li>
+                    </ul>
+
+                    <h4>Fungsi dan Makna</h4>
+                    <p>Tradisi Sekura menjadi sarana hiburan sekaligus mempererat hubungan antarmasyarakat. Tradisi ini mengandung nilai persaudaraan, kebersamaan, dan silaturahmi.</p>
+                </article>
+            </div>
+
+            <!-- Baris 2: 2 Kolom -->
+            <div class="grid-2">
+                <!-- 4. Alat Musik -->
+                <article class="card">
+                    <img src="images/alat-musik.jpg" alt="Alat Musik Bende Lampung">
+                    <h3>ALAT MUSIK</h3>
+
+                    <h4>Sejarah</h4>
+                    <p>Bende merupakan salah satu alat musik tradisional Lampung yang telah digunakan masyarakat sejak zaman dahulu. Pada awalnya, Bende berfungsi sebagai alat komunikasi untuk menyampaikan tanda atau pemberitahuan kepada masyarakat sebelum berkembang sebagai bagian dari kesenian tradisional.</p>
+
+                    <h4>Ciri Khas</h4>
+                    <ul>
+                        <li>Terbuat dari logam.</li>
+                        <li>Berbentuk seperti gong berukuran kecil.</li>
+                        <li>Dimainkan dengan cara dipukul menggunakan alat pemukul.</li>
+                    </ul>
+
+                    <h4>Fungsi dan Makna</h4>
+                    <p>Bende digunakan untuk memberikan tanda berkumpul kepada masyarakat dan mengiringi kegiatan adat maupun pesta rakyat. Alat musik ini mencerminkan kebersamaan serta kehidupan sosial masyarakat Lampung.</p>
+                </article>
+
+                <!-- 5. Rumah Adat -->
+                <article class="card">
+                    <img src="images/rumah-adat.jpg" alt="Rumah Adat Nuwo Sesat">
+                    <h3>RUMAH ADAT</h3>
+
+                    <h4>Sejarah</h4>
+                    <p>Nuwo Sesat merupakan salah satu bangunan adat khas Lampung yang memiliki peran penting dalam kehidupan masyarakat. Rumah adat ini dikenal sebagai tempat berkumpul dan bermusyawarah para tokoh adat dalam membahas berbagai kepentingan masyarakat.</p>
+
+                    <h4>Ciri Khas</h4>
+                    <ul>
+                        <li>Berbentuk rumah panggung.</li>
+                        <li>Umumnya menggunakan material kayu.</li>
+                        <li>Memiliki tangga di bagian depan.</li>
+                        <li>Atap dan ornamennya mencerminkan identitas budaya Lampung.</li>
+                    </ul>
+
+                    <h4>Fungsi dan Makna</h4>
+                    <p>Nuwo Sesat digunakan sebagai balai pertemuan, tempat musyawarah, dan pelaksanaan kegiatan adat. Bangunan ini melambangkan kebersamaan, persatuan, serta nilai kekeluargaan masyarakat Lampung.</p>
+                </article>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- MELESTARIKAN BUDAYA LAMPUNG -->
+        <section class="closing-section">
+            <h2 class="section-title">MELESTARIKAN BUDAYA LAMPUNG</h2>
+            <p>Kebudayaan Lampung bukan hanya peninggalan masa lalu, tetapi juga bagian dari identitas masyarakat yang harus dijaga. Melalui pengenalan Tapis, Siger, Sekura, Bende, dan Nuwo Sesat, kita dapat memahami kekayaan tradisi serta nilai-nilai luhur yang diwariskan oleh para leluhur.</p>
+            <p>Sebagai generasi muda, kita memiliki tanggung jawab untuk mengenal, menghargai, dan melestarikan kebudayaan daerah agar tetap dikenal oleh generasi berikutnya.</p>
+            <p class="quote">"Kenali budayanya, hargai warisannya, lestarikan tradisinya!"</p>
+        </section>
+
+        <hr class="divider">
+
+    </main>
+
+    <!-- FOOTER / SUMBER -->
+    <footer>
+        <p>Kementerian Kebudayaan – Tapis Lampung, Indonesia Travel – Mahkota Siger Lampung, Indonesia.go.id – Tradisi Sekura, RRI – Mengenal Alat Musik Tradisional Bende, Indonesia Travel – Mengenal Nuwo Sesat.</p>
+    </footer>
+
+    <!-- JAVASCRIPT UNTUK SPLASH SCREEN & KONTROL AUDIO -->
+    <script>
+        const splash = document.getElementById('splash-screen');
+        const audio = document.getElementById('bg-audio');
+        const btnPlayPause = document.getElementById('btn-play-pause');
+        const btnMute = document.getElementById('btn-mute');
+
+        let splashSelesai = false;
+        let userPausedManually = false;
+
+        function mulaiMusik() {
+            if (userPausedManually) return;
+            audio.play().then(() => {
+                btnPlayPause.textContent = 'Pause';
+            }).catch(() => {
+                btnPlayPause.textContent = 'Play';
+            });
+        }
+
+        function tutupSplashDanPlay() {
+            if (splashSelesai) return;
+            splashSelesai = true;
+            splash.classList.add('hilang');
+            mulaiMusik();
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(tutupSplashDanPlay, 3200);
+        });
+
+        splash.addEventListener('click', tutupSplashDanPlay);
+
+        document.addEventListener('click', function inisialisasiKlik() {
+            if (splashSelesai && audio.paused && !userPausedManually) {
+                mulaiMusik();
+            }
+            if (splashSelesai) {
+                document.removeEventListener('click', inisialisasiKlik);
+            }
+        });
+
+        btnPlayPause.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (audio.paused) {
+                userPausedManually = false;
+                audio.play();
+                btnPlayPause.textContent = 'Pause';
+            } else {
+                userPausedManually = true;
+                audio.pause();
+                btnPlayPause.textContent = 'Play';
+            }
+        });
+
+        btnMute.addEventListener('click', function (e) {
+            e.stopPropagation();
+            audio.muted = !audio.muted;
+            btnMute.textContent = audio.muted ? 'Unmute' : 'Mute';
+        });
+    </script>
+
+</body>
+</html>
